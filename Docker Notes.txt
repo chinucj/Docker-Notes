@@ -152,3 +152,302 @@ Important Docker Terminology
 | Network    | Container communication      |
 | Tag        | Image version                |
 | Repository | Collection of image versions |
+
+
+
+
+Docker Lifecycle
+----------------
+A container goes through multiple states.
+Image
+  ↓
+Created
+  ↓
+Running
+  ↓
+Stopped (Exited)
+  ↓
+Removed
+
+Container States
+----------------
+| State   | Meaning                          |
+| ------- | -------------------------------- |
+| Created | Container exists but not running |
+| Running | Active                           |
+| Exited  | Stopped                          |
+| Paused  | Frozen temporarily               |
+| Removed | Deleted                          |Interactive Mode (-it)
+
+create vs run
+--------------
+docker create -> Only creates.
+docker start -> Starts existing container.
+docker run -> Combination of: docker create
+			      docker start
+
+Golden Docker Rule -> A container runs while its main process runs.
+
+
+Interactive Mode (-it)
+----------------------
+Suppose you want to enter Ubuntu.
+
+command -> docker run -it ubuntu
+
+Now you are inside container.
+
+Prompt becomes: root@abc123:/#
+
+Run -> ls
+
+pwd
+
+mkdir test
+
+You are working inside container.
+
+exit -> container stops
+
+What does -it mean? ---> -i
+
+Interactive
+
+Keeps STDIN open.
+
+-t
+
+Terminal
+
+Allocates terminal.
+
+
+Detached Mode (-d)
+-------------------
+Normally:
+
+docker run nginx
+
+Terminal becomes occupied.
+
+Use:
+
+docker run -d nginx
+
+Output:
+
+e84d9c8d12ab...
+
+Container runs in background.
+
+Real projects always use: -d
+
+Viewing Logs
+-------------
+If container is running in background:
+
+docker logs <container_id>
+
+Example:
+
+docker logs e84d9c8d12ab
+
+
+Naming Containers
+-----------------
+Without name:
+
+docker run nginx
+
+Docker generates:
+
+angry_tesla
+happy_einstein
+
+Instead:
+
+docker run --name my-nginx nginx
+
+Now:
+
+docker stop my-nginx
+
+Much easier.
+
+Port Mapping
+-------------
+This is one of the most important Docker concepts.
+
+Run nginx:
+
+docker run -d nginx
+
+Try browser:
+
+http://localhost
+
+May not work.
+
+Why?
+
+Because:
+
+Container Port ≠ Host Port
+Inside container:
+
+nginx listens on 80
+
+Outside:
+
+Host cannot access
+
+until we expose it.
+
+
+Port Mapping
+
+Syntax:
+
+docker run -p HOST:CONTAINER IMAGE
+
+Example:
+
+docker run -d -p 8080:80 nginx
+
+Meaning:
+
+Host Port      8080
+Container Port 80
+
+Now open:
+
+http://localhost:8080
+
+You should see:
+
+Welcome to nginx
+
+
+
+Visual Representation
+Browser
+   ↓
+localhost:8080
+   ↓
+Host Machine
+   ↓
+Port Mapping
+   ↓
+Container
+Port 80
+
+
+
+------------------------------
+| Running PostgreSQL in Docker |
+------------------------------
+
+Now something useful for Spring Boot.
+
+Run PostgreSQL:
+
+docker run -d \
+--name postgres-db \
+-e POSTGRES_USER=admin \
+-e POSTGRES_PASSWORD=admin123 \
+-e POSTGRES_DB=testdb \
+-p 5432:5432 \
+postgres:17
+
+Explanation:
+
+-d
+
+Background mode
+
+--name
+
+Container name
+
+postgres-db
+-e
+
+Environment Variable
+
+POSTGRES_USER=admin
+POSTGRES_PASSWORD=admin123
+POSTGRES_DB=testdb
+-p
+
+Port mapping
+
+5432 → 5432
+postgres:17
+
+Image + version
+
+Check:
+
+docker ps
+
+You should see:
+
+postgres-db
+
+running.
+
+----------------------------------
+| Connect Using DBeaver or pgAdmin |
+----------------------------------
+Host:
+
+localhost
+
+Port:
+
+5432
+
+Database:
+
+testdb
+
+User:
+
+admin
+
+Password:
+
+admin123
+
+You now have PostgreSQL running without installing PostgreSQL.
+
+This is why Docker is loved.
+
+Most Important Commands So Far
+----------------------------
+
+docker create nginx
+
+docker start nginx
+
+docker stop nginx
+
+docker restart nginx
+
+docker rm nginx
+
+docker run nginx
+
+docker run -it ubuntu
+
+docker run -d nginx
+
+docker logs nginx
+
+docker logs -f nginx
+
+docker ps
+
+docker ps -a
+
+docker run -p 8080:80 nginx
