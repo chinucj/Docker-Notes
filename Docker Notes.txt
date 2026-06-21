@@ -1,0 +1,154 @@
+Docker
+-------
+Docker is a platform that allow you to
+	Package the application
+	Ship the application
+	Run the application
+inside isolated environment called container.
+
+Container
+---------
+A Container is a lightweight environment that contains everything required to run an application.
+Example: 
+	Spring boot application container contains
+	Application.jar
+	Java Runtime
+	Configurations
+	Libraries
+	
+Virtual Machine vs Docker
+-------------------------
+Before docker
+Virtual Machines Architecture
+Hardware
+Operating System
+Hypervisor
+VM1
+VM2
+VM3
+Each VM Contains
+Guest OS
+Libraries
+Application
+Example: VM1 -> Ubuntu
+				Java
+				Spring Boot
+		VM2 -> Windows
+			   .NET	
+Problems: Heavy as Each VM 2-10GB
+		Slow Startup 2min
+			High memory usage as Each VM runs a full OS
+
+Containers
+Architecture			
+Hardware
+Host OS
+Docker Engine
+
+Container 1
+Container 2
+Container 3
+
+Each container contains only
+Application
+Dependencies
+No full OS
+
+Benifits
+Lightweight: 10MB - 500MB
+Fast Startup: Miliseconds to seconds
+Efficient: Many containers can run on same server.
+
+
+Docker Architecture
+--------------------
+Core Components:
+	Docker Client
+	Docker Daemon
+	Docker Registry
+
+Docker Client -> 
+		Command you type:
+			docker run nginx
+		Client sends request.
+
+Docker Daemon ->
+		Background service responsible for:
+			Building Images
+			Running Containers
+			Managing Networks
+			Managing Volumes
+
+Docker Registry ->
+		Stores images.
+		Example: Docker Hub contains
+					nginx
+					postgres
+					mysql
+					redis
+					ubuntu
+		Architecture:
+			docker command
+					↓
+			Docker Client
+					↓
+			Docker Daemon
+					↓
+			Docker Hub
+
+Docker Objects
+--------------
+Three most important objects
+1.Image : Blueprint
+	Example: Springboot image
+	Think like blue print of house
+	
+2.Container: Running Instance of image
+		Example :	Image = Recipe
+					Container = Cooked Food
+3.Volume : Persistent storage.
+			Stores data even if container is deleted.
+
+
+First Docker Commands
+---------------------
+1.Check version:
+	docker --version
+2.Check Docker information:
+	docker info
+3.List images:
+	docker images
+4.List running containers:
+	docker ps
+5.List all containers:
+	docker ps -a
+6.Run Container:
+	docker run <image>
+7.Stop Container:
+	docker stop <container_id>
+8.Delete container:
+	docker rm <container_id>
+9.Delete Image:
+	docker rmi <image_id>
+
+Your First Container
+--------------------
+Run Nginx: docker run nginx
+Docker Performs:
+1.Search nginx image
+2.Download image
+3.Create container
+4.Start container
+
+Important Docker Terminology
+--------------------------------
+| Term       | Meaning                      |
+| ---------- | ---------------------------- |
+| Image      | Blueprint                    |
+| Container  | Running image                |
+| Registry   | Image repository             |
+| Dockerfile | Instructions to build image  |
+| Volume     | Persistent storage           |
+| Network    | Container communication      |
+| Tag        | Image version                |
+| Repository | Collection of image versions |

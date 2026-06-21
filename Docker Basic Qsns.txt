@@ -1,0 +1,13 @@
+Docker Basic Questions
+----------------------
+Q1> What problem does Docker solve?
+Q2> Difference between VM and Container?
+Q3> Difference between Image and Container?
+Q4> What is Docker Hub?
+Q5> What is a Docker Image Layer?
+Q6> Why are containers lightweight?
+Q7> What happens internally when:
+    docker run nginx
+Q8> Why is:
+    postgres:latest
+	considered risky in production?
